@@ -1,0 +1,62 @@
+# do sim/run_modelsim_modules.do 
+# C:/Users/MS_JC/Documents/New project/tinyriscv
+# C:/Users/MS_JC/Documents/New project/tinyriscv
+# C:/Users/MS_JC/Documents/New project/tinyriscv/sim
+# C:/Users/MS_JC/Documents/New project/tinyriscv/rtl/core
+# C:/Users/MS_JC/Documents/New project/tinyriscv/rtl/perips
+# C:/Users/MS_JC/Documents/New project/tinyriscv/tb
+# Model Technology ModelSim SE-64 vlog 10.1c Compiler 2012.07 Jul 27 2012
+# -- Compiling module branch_predictor
+# -- Compiling module branch_predictor_tb
+# 
+# Top level modules:
+# 	branch_predictor_tb
+# vsim -onfinish final -quiet work.branch_predictor_tb 
+# //  ModelSim SE-64 10.1c Jul 28 2012 
+# //
+# //  Copyright 1991-2012 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+# //  WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION OR ITS
+# //  LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+# //
+# BRANCH_PREDICTOR_PASS
+# ** Note: $finish    : C:/Users/MS_JC/Documents/New project/tinyriscv/tb/branch_predictor_tb.v(75)
+#    Time: 56 ns  Iteration: 0  Instance: /branch_predictor_tb
+# Break in file C:/Users/MS_JC/Documents/New project/tinyriscv/tb/branch_predictor_tb.v
+# Model Technology ModelSim SE-64 vlog 10.1c Compiler 2012.07 Jul 27 2012
+# -- Compiling module if_prefetch
+# -- Compiling module if_prefetch_tb
+# 
+# Top level modules:
+# 	if_prefetch_tb
+# vsim -onfinish final -quiet work.if_prefetch_tb 
+# IF_PREFETCH_PASS
+# ** Note: $finish    : C:/Users/MS_JC/Documents/New project/tinyriscv/tb/if_prefetch_tb.v(129)
+#    Time: 86 ns  Iteration: 0  Instance: /if_prefetch_tb
+# Break in file C:/Users/MS_JC/Documents/New project/tinyriscv/tb/if_prefetch_tb.v
+# Model Technology ModelSim SE-64 vlog 10.1c Compiler 2012.07 Jul 27 2012
+# -- Compiling module icache
+# -- Compiling module icache_tb
+# 
+# Top level modules:
+# 	icache_tb
+# vsim -onfinish final -quiet work.icache_tb 
+# ** Note: (vsim-3812) Design is being optimized...
+# 
+# ICACHE_PASS
+# ** Note: $finish    : C:/Users/MS_JC/Documents/New project/tinyriscv/tb/icache_tb.v(147)
+#    Time: 176 ns  Iteration: 0  Instance: /icache_tb
+# Break in file C:/Users/MS_JC/Documents/New project/tinyriscv/tb/icache_tb.v
+# Model Technology ModelSim SE-64 vlog 10.1c Compiler 2012.07 Jul 27 2012
+# -- Compiling module axi4lite_regs
+# -- Compiling module axi4lite_regs_tb
+# 
+# Top level modules:
+# 	axi4lite_regs_tb
+# vsim -onfinish final -quiet work.axi4lite_regs_tb 
+# AXI4LITE_REGS_PASS
+# ** Note: $finish    : C:/Users/MS_JC/Documents/New project/tinyriscv/tb/axi4lite_regs_tb.v(113)
+#    Time: 70 ns  Iteration: 0  Instance: /axi4lite_regs_tb
+# Break in file C:/Users/MS_JC/Documents/New project/tinyriscv/tb/axi4lite_regs_tb.v

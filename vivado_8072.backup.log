@@ -1,0 +1,189 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Sun May  3 19:18:28 2026
+# Process ID: 8072
+# Current directory: C:/Users/MS_JC/Documents/New project/tinyriscv
+# Command line: vivado.exe -mode batch -source vivado/run_coremark_xsim.tcl
+# Log file: C:/Users/MS_JC/Documents/New project/tinyriscv/vivado.log
+# Journal file: C:/Users/MS_JC/Documents/New project/tinyriscv\vivado.jou
+#-----------------------------------------------------------
+source vivado/run_coremark_xsim.tcl
+# set SCRIPT_DIR [file dirname [file normalize [info script]]]
+# set ROOT [file normalize [file join $SCRIPT_DIR ..]]
+# set REPORT_DIR [file join $ROOT vivado reports]
+# set LOG_DIR [file join $REPORT_DIR coremark_logs]
+# set WORK_DIR [file join $ROOT vivado coremark_xsim_work]
+# set DATA_FILE [file join $ROOT vivado coremark_data coremark.data]
+# proc get_perf_value {text name} {
+#     set pattern "${name}=([0-9]+)"
+#     if {[regexp $pattern $text -> value]} {
+#         return $value
+#     }
+#     return ""
+# }
+# file mkdir $REPORT_DIR
+# file mkdir $LOG_DIR
+# file mkdir $WORK_DIR
+# if {![file exists $DATA_FILE]} {
+#     error "Missing $DATA_FILE. Run: python vivado/prepare_coremark.py --iterations 10"
+# }
+# source [file join $SCRIPT_DIR rtl_files.tcl]
+## set RTL_FILES [list \
+##     [file join $ROOT rtl/core/clint.v] \
+##     [file join $ROOT rtl/core/csr_reg.v] \
+##     [file join $ROOT rtl/core/ctrl.v] \
+##     [file join $ROOT rtl/core/defines.v] \
+##     [file join $ROOT rtl/core/div.v] \
+##     [file join $ROOT rtl/core/branch_predictor.v] \
+##     [file join $ROOT rtl/core/ex.v] \
+##     [file join $ROOT rtl/core/ex_mem.v] \
+##     [file join $ROOT rtl/core/forward_unit.v] \
+##     [file join $ROOT rtl/core/hazard_unit.v] \
+##     [file join $ROOT rtl/core/id.v] \
+##     [file join $ROOT rtl/core/id_ex.v] \
+##     [file join $ROOT rtl/core/if_prefetch.v] \
+##     [file join $ROOT rtl/core/if_id.v] \
+##     [file join $ROOT rtl/core/mem.v] \
+##     [file join $ROOT rtl/core/mem_wb.v] \
+##     [file join $ROOT rtl/core/pc_reg.v] \
+##     [file join $ROOT rtl/core/regs.v] \
+##     [file join $ROOT rtl/core/rib.v] \
+##     [file join $ROOT rtl/core/rib_to_axi4lite.v] \
+##     [file join $ROOT rtl/core/tinyriscv.v] \
+##     [file join $ROOT rtl/perips/axi4lite_regs.v] \
+##     [file join $ROOT rtl/perips/ram.v] \
+##     [file join $ROOT rtl/perips/rom.v] \
+##     [file join $ROOT rtl/perips/timer.v] \
+##     [file join $ROOT rtl/perips/uart.v] \
+##     [file join $ROOT rtl/perips/gpio.v] \
+##     [file join $ROOT rtl/perips/spi.v] \
+##     [file join $ROOT rtl/debug/jtag_dm.v] \
+##     [file join $ROOT rtl/debug/jtag_driver.v] \
+##     [file join $ROOT rtl/debug/jtag_top.v] \
+##     [file join $ROOT rtl/debug/uart_debug.v] \
+##     [file join $ROOT rtl/soc/tinyriscv_soc_top.v] \
+##     [file join $ROOT rtl/utils/full_handshake_rx.v] \
+##     [file join $ROOT rtl/utils/full_handshake_tx.v] \
+##     [file join $ROOT rtl/utils/gen_buf.v] \
+##     [file join $ROOT rtl/utils/gen_dff.v] \
+## ]
+# set INCLUDE_DIRS [list \
+#     [file join $ROOT rtl/core] \
+#     [file join $ROOT rtl/soc] \
+#     [file join $ROOT rtl/perips] \
+#     [file join $ROOT rtl/debug] \
+#     [file join $ROOT rtl/utils] \
+# ]
+# set iterations 10
+# if {[info exists ::env(COREMARK_ITERATIONS)] && $::env(COREMARK_ITERATIONS) ne ""} {
+#     set iterations $::env(COREMARK_ITERATIONS)
+# }
+# set max_cycles 20000000
+# if {[info exists ::env(COREMARK_MAX_CYCLES)] && $::env(COREMARK_MAX_CYCLES) ne ""} {
+#     set max_cycles $::env(COREMARK_MAX_CYCLES)
+# }
+# cd $WORK_DIR
+# file delete -force xsim.dir
+# file delete -force .Xil
+# puts "==== XVLOG compile RTL and CoreMark testbench ===="
+==== XVLOG compile RTL and CoreMark testbench ====
+# set xvlog_cmd [list xvlog --incr -d COREMARK_SIM -d PERF_COUNTERS]
+# foreach inc $INCLUDE_DIRS {
+#     lappend xvlog_cmd -i $inc
+# }
+# foreach f $RTL_FILES {
+#     lappend xvlog_cmd $f
+# }
+# lappend xvlog_cmd [file join $ROOT tb/tinyriscv_soc_coremark_tb.v]
+# if {[catch {exec {*}$xvlog_cmd} msg]} {
+#     puts $msg
+#     error "xvlog failed"
+# }
+# puts "==== XELAB elaborate ===="
+==== XELAB elaborate ====
+# set xelab_cmd [list xelab --debug typical tinyriscv_soc_coremark_tb -s tinyriscv_coremark_sim]
+# if {[catch {exec {*}$xelab_cmd} msg]} {
+#     puts $msg
+#     error "xelab failed"
+# }
+# set local_data [file join $WORK_DIR coremark.data]
+# file copy -force $DATA_FILE $local_data
+# puts "==== RUN CoreMark ===="
+==== RUN CoreMark ====
+# set xsim_cmd [list xsim \
+#     -testplusarg "MEM=coremark.data" \
+#     -testplusarg "TEST=coremark" \
+#     -testplusarg "ITERATIONS=$iterations" \
+#     -testplusarg "MAX_CYCLES=$max_cycles" \
+#     -R tinyriscv_coremark_sim]
+# set log_file [file join $LOG_DIR coremark.log]
+# if {[catch {exec {*}$xsim_cmd} sim_out]} {
+#     set result "TOOL_ERROR"
+#     set cycles ""
+#     set score_x1000 ""
+#     set sim_text $sim_out
+# } else {
+#     set sim_text $sim_out
+#     if {[regexp {COREMARK_RESULT,coremark,PASS,cycles=([0-9]+),iterations=([0-9]+),coremark_per_sec_x1000=([0-9]+)} $sim_text -> cycles got_iterations score_x1000]} {
+#         set result "PASS"
+#     } elseif {[regexp {COREMARK_RESULT,coremark,TIMEOUT,cycles=([0-9]+)} $sim_text -> cycles]} {
+#         set result "TIMEOUT"
+#         set score_x1000 ""
+#     } elseif {[regexp {COREMARK_RESULT,coremark,FAIL,cycles=([0-9]+)} $sim_text -> cycles]} {
+#         set result "FAIL"
+#         set score_x1000 ""
+#     } else {
+#         set result "NO_RESULT"
+#         set cycles ""
+#         set score_x1000 ""
+#     }
+# }
+# set perf_total_cycles [get_perf_value $sim_text "total_cycles"]
+# set perf_retired_inst_count [get_perf_value $sim_text "retired_inst_count"]
+# set perf_cpi_x1000 [get_perf_value $sim_text "cpi_x1000"]
+# set perf_if_stall_cycles [get_perf_value $sim_text "if_stall_cycles"]
+# set perf_id_stall_cycles [get_perf_value $sim_text "id_stall_cycles"]
+# set perf_ex_stall_cycles [get_perf_value $sim_text "ex_stall_cycles"]
+# set perf_mem_stall_cycles [get_perf_value $sim_text "mem_stall_cycles"]
+# set perf_load_use_stall_cycles [get_perf_value $sim_text "load_use_stall_cycles"]
+# set perf_div_stall_cycles [get_perf_value $sim_text "div_stall_cycles"]
+# set perf_branch_total_count [get_perf_value $sim_text "branch_total_count"]
+# set perf_branch_taken_count [get_perf_value $sim_text "branch_taken_count"]
+# set perf_branch_mispredict_count [get_perf_value $sim_text "branch_mispredict_count"]
+# set perf_branch_flush_cycles [get_perf_value $sim_text "branch_flush_cycles"]
+# set perf_rib_hold_cycles [get_perf_value $sim_text "rib_hold_cycles"]
+# set perf_ifetch_req_cycles [get_perf_value $sim_text "ifetch_req_cycles"]
+# set perf_ifetch_wait_cycles [get_perf_value $sim_text "ifetch_wait_cycles"]
+# set perf_data_mem_req_cycles [get_perf_value $sim_text "data_mem_req_cycles"]
+# set perf_data_mem_wait_cycles [get_perf_value $sim_text "data_mem_wait_cycles"]
+# set perf_if_mem_conflict_cycles [get_perf_value $sim_text "if_mem_conflict_cycles"]
+# set perf_if_prefetch_hit_count [get_perf_value $sim_text "if_prefetch_hit_count"]
+# set perf_if_prefetch_miss_count [get_perf_value $sim_text "if_prefetch_miss_count"]
+# set perf_if_prefetch_flush_drop_count [get_perf_value $sim_text "if_prefetch_flush_drop_count"]
+# set perf_ibuf_hit_count [get_perf_value $sim_text "ibuf_hit_count"]
+# set perf_ibuf_fill_count [get_perf_value $sim_text "ibuf_fill_count"]
+# set perf_ibuf_flush_drop_count [get_perf_value $sim_text "ibuf_flush_drop_count"]
+# set perf_ibuf_miss_empty_count [get_perf_value $sim_text "ibuf_miss_empty_count"]
+# set perf_ibuf_miss_pc_mismatch_count [get_perf_value $sim_text "ibuf_miss_pc_mismatch_count"]
+# set perf_if_wait_ibuf_empty_cycles [get_perf_value $sim_text "if_wait_ibuf_empty_cycles"]
+# set perf_if_wait_ibuf_mismatch_cycles [get_perf_value $sim_text "if_wait_ibuf_mismatch_cycles"]
+# set perf_if_wait_after_ibuf_hit_cycles [get_perf_value $sim_text "if_wait_after_ibuf_hit_cycles"]
+# set perf_sequential_pc_count [get_perf_value $sim_text "sequential_pc_count"]
+# set perf_redirect_flush_count [get_perf_value $sim_text "redirect_flush_count"]
+# set perf_pipeline_flush_count [get_perf_value $sim_text "pipeline_flush_count"]
+# set lf [open $log_file "w"]
+# puts $lf $sim_text
+# close $lf
+# set result_file [open [file join $REPORT_DIR coremark_xsim_results.csv] "w"]
+# puts $result_file "date,purpose,test,result,iterations,cycles,coremark_per_sec_x1000,total_cycles,retired_inst_count,cpi_x1000,if_stall_cycles,id_stall_cycles,ex_stall_cycles,mem_stall_cycles,load_use_stall_cycles,div_stall_cycles,branch_total_count,branch_taken_count,branch_mispredict_count,branch_flush_cycles,rib_hold_cycles,ifetch_req_cycles,ifetch_wait_cycles,data_mem_req_cycles,data_mem_wait_cycles,if_mem_conflict_cycles,if_prefetch_hit_count,if_prefetch_miss_count,if_prefetch_flush_drop_count,ibuf_hit_count,ibuf_fill_count,ibuf_flush_drop_count,ibuf_miss_empty_count,ibuf_miss_pc_mismatch_count,if_wait_ibuf_empty_cycles,if_wait_ibuf_mismatch_cycles,if_wait_after_ibuf_hit_cycles,sequential_pc_count,redirect_flush_count,pipeline_flush_count,log"
+# puts $result_file "2026-05-02,coremark pre-board xsim benchmark,coremark,$result,$iterations,$cycles,$score_x1000,$perf_total_cycles,$perf_retired_inst_count,$perf_cpi_x1000,$perf_if_stall_cycles,$perf_id_stall_cycles,$perf_ex_stall_cycles,$perf_mem_stall_cycles,$perf_load_use_stall_cycles,$perf_div_stall_cycles,$perf_branch_total_count,$perf_branch_taken_count,$perf_branch_mispredict_count,$perf_branch_flush_cycles,$perf_rib_hold_cycles,$perf_ifetch_req_cycles,$perf_ifetch_wait_cycles,$perf_data_mem_req_cycles,$perf_data_mem_wait_cycles,$perf_if_mem_conflict_cycles,$perf_if_prefetch_hit_count,$perf_if_prefetch_miss_count,$perf_if_prefetch_flush_drop_count,$perf_ibuf_hit_count,$perf_ibuf_fill_count,$perf_ibuf_flush_drop_count,$perf_ibuf_miss_empty_count,$perf_ibuf_miss_pc_mismatch_count,$perf_if_wait_ibuf_empty_cycles,$perf_if_wait_ibuf_mismatch_cycles,$perf_if_wait_after_ibuf_hit_cycles,$perf_sequential_pc_count,$perf_redirect_flush_count,$perf_pipeline_flush_count,$log_file"
+# close $result_file
+# puts "==== COREMARK SUMMARY: RESULT=$result ITERATIONS=$iterations CYCLES=$cycles SCORE_X1000=$score_x1000 ===="
+==== COREMARK SUMMARY: RESULT=PASS ITERATIONS=10 CYCLES=3650081 SCORE_X1000=136983 ====
+# puts "==== PERF SUMMARY: total_cycles=$perf_total_cycles retired_inst_count=$perf_retired_inst_count cpi_x1000=$perf_cpi_x1000 branch_mispredict_count=$perf_branch_mispredict_count rib_hold_cycles=$perf_rib_hold_cycles ifetch_wait_cycles=$perf_ifetch_wait_cycles data_mem_req_cycles=$perf_data_mem_req_cycles data_mem_wait_cycles=$perf_data_mem_wait_cycles if_mem_conflict_cycles=$perf_if_mem_conflict_cycles load_use_stall_cycles=$perf_load_use_stall_cycles div_stall_cycles=$perf_div_stall_cycles ibuf_hit_count=$perf_ibuf_hit_count ibuf_fill_count=$perf_ibuf_fill_count ibuf_miss_empty_count=$perf_ibuf_miss_empty_count ibuf_miss_pc_mismatch_count=$perf_ibuf_miss_pc_mismatch_count ===="
+==== PERF SUMMARY: total_cycles=3650081 retired_inst_count=2817077 cpi_x1000=1295 branch_mispredict_count=68297 rib_hold_cycles=699514 ifetch_wait_cycles=498814 data_mem_req_cycles=699514 data_mem_wait_cycles=0 if_mem_conflict_cycles=498814 load_use_stall_cycles=213508 div_stall_cycles=726 ibuf_hit_count=200722 ibuf_fill_count=200722 ibuf_miss_empty_count=498814 ibuf_miss_pc_mismatch_count=0 ====
+# puts "CSV: [file join $REPORT_DIR coremark_xsim_results.csv]"
+CSV: C:/Users/MS_JC/Documents/New project/tinyriscv/vivado/reports/coremark_xsim_results.csv
+INFO: [Common 17-206] Exiting Vivado at Sun May  3 19:22:36 2026...

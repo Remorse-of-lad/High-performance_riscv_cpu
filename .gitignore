@@ -1,0 +1,59 @@
+# Object files
+*.o
+*.ko
+*.obj
+
+# Vivado / Xilinx generated
+*.jou
+*.log
+*.str
+*.wdb
+*.vcd
+*.pb
+*.dcp
+*.bit
+*.ltx
+*.rpt
+*.wcfg
+.Xil/
+*.runs/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+xsim.dir/
+
+# ModelSim / VCS generated
+work/
+transcript
+vsim.wlf
+*.vstf
+*.key
+csrc/
+simv
+simv.daidir/
+ucli.key
+
+# RISC-V build outputs
+*.elf
+*.bin
+*.dump
+*.hex
+*.mem
+*.coe
+
+# 注意：如果你的 .data 是必须加载到 ROM 的测试镜像，可以不要忽略 *.data
+# 如果 data 都是临时生成文件，再打开下一行
+# *.data
+
+# Python
+__pycache__/
+*.pyc
+
+# Toolchains - do not commit huge compiler packages
+tools/xpack-riscv-none-elf-gcc-15.2.0-1/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
